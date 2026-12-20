@@ -1,0 +1,15 @@
+# Демонстрационные сигнатуры для examples/demo.pcap
+rules:
+  - id: demo-drop
+    label: Тестовая UDP-дейтаграмма
+    action: drop
+    transport: udp
+    payload_length: 4
+    prefix_hex: "00ff"
+  - id: demo-log
+    action: log
+    transport: tcp
+    prefix_text: "HELLO"
+  - id: demo-empty
+    action: log
+    payload_length: 0
